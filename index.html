@@ -927,5 +927,117 @@ submitE = function(j) {
   }
 };
 </script>
+ <style>
+.ltop{background:#1f2428;color:#d0d7de;font-size:.82rem;padding:8px 16px;text-align:center}
+.ltop b{color:#F8AF23}
+.lnav2{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:16px}
+.hero2{background:linear-gradient(135deg,#1f2428 0%,#2d333b 100%);color:#fff;padding:48px 16px}
+.h2-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
+.h2-l h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.15;margin:12px 0;color:#fff}
+.h2-l h1 i{color:#F8AF23;font-style:normal}
+.h2-l p{color:#c9d1d9;font-size:1.05rem;margin:0 0 18px}
+.h2-bd{display:inline-block;background:#F8AF2322;border:1px solid #F8AF2366;color:#F8AF23;border-radius:20px;padding:4px 14px;font-size:.82rem;font-weight:600}
+.h2-ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;color:#e6edf3;font-size:.95rem}
+.h2-ul li::before{content:"✓ ";color:#F8AF23;font-weight:700}
+.h2-btns{display:flex;gap:10px;flex-wrap:wrap}
+.h2-btns .o{color:#fff;border-color:#ffffff55}
+.h2-btns .o:hover{background:#ffffff18}
+.h2-r .win{margin:0;box-shadow:0 16px 40px #00000055;border-color:#3b434b;color:var(--tx)}
+.feat2{max-width:1100px;margin:48px auto;padding:0 16px}
+.feat2 h2{text-align:center;font-size:1.6rem;margin:0 0 6px}
+.feat2 .fsub{text-align:center;color:var(--mu);margin:0 0 28px}
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.fc2{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:20px;text-align:center;transition:transform .15s,box-shadow .15s}
+.fc2:hover{transform:translateY(-3px);box-shadow:0 8px 20px #f8af2330}
+.fic{width:52px;height:52px;border-radius:50%;background:#fff4dc;color:#b86e00;border:2px solid #F8AF23;display:grid;place-items:center;font-size:1.4rem;margin:0 auto 12px}
+.fc2 b{display:block;font-size:1.05rem;margin-bottom:6px}
+.lfoot2{background:#1f2428;color:#c9d1d9;padding:36px 16px 24px;margin-top:40px;font-size:.88rem;line-height:1.7}
+.lf-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:28px;padding-bottom:24px;border-bottom:1px solid #30363d}
+.lfoot2 h3{color:#F8AF23;margin:0 0 8px;font-size:1rem}
+.lf-bot{max-width:1100px;margin:16px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#8b949e}
+.lf-warn{color:#ff8a80;font-weight:600}
+@media (max-width:820px){.h2-in,.lf-in{grid-template-columns:1fr}}
+</style>
+<script>
+landHTML = function() {
+  const nm = CO.name || "PWF Accounting", L = ledger(), b = k => (L[k] || []).reduce((s, x) => s + x.dr - x.cr, 0);
+  const ft = [
+    ["▤", "สมุดรายวันเฉพาะ 5 เล่ม", "แยกบันทึกซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป ครบตามหลักบัญชี"],
+    ["⚡", "ระบบเลือกสมุดอัตโนมัติ", "วิเคราะห์การรับ-จ่ายเงินจริง แล้วเลือกสมุดและลงเดบิต/เครดิตให้ทันที"],
+    ["🧾", "รองรับ VAT 7% อัตโนมัติ", "ติ๊กเลือกภาษีซื้อ-ภาษีขาย คำนวณ 7% อัตโนมัติหรือแก้ตัวเลขเองได้"],
+    ["🏢", "รองรับหลายกิจการ", "สลับ เพิ่ม หรือลบกิจการได้อิสระ ซิงก์ข้อมูลผ่านฐานข้อมูลออนไลน์"],
+    ["⚖", "งบทดลองพร้อมแจ้งเตือน", "ตรวจสอบยอดเดบิต-เครดิต และแจ้งเตือนทันทีเมื่อบัญชีไม่สมดุล"],
+    ["📊", "งบการเงินครบชุด", "ออกงบกำไรขาดทุนและงบแสดงฐานะการเงินจากรายการที่บันทึกจริง"]
+  ];
+  const st = [
+    ["เงินสดคงเหลือ", fm(b("1110"))],
+    ["ลูกหนี้การค้า", fm(b("1130"))],
+    ["เจ้าหนี้การค้า", fm(-b("2110"))],
+    ["รายการที่บันทึก", E.length + " รายการ"]
+  ];
+  return `
+  <div class="ltop"><b>AC101-55 การบัญชีเบื้องต้น</b> · ระบบบัญชีจำลองเพื่อการศึกษาและการส่งงานเท่านั้น ห้ามนำไปใช้ในเชิงพาณิชย์</div>
+  <div class="lnav2">
+    <b class="lg"><span></span>PWF Accounting</b>
+    <div class="ll">
+      <button class="lk" onclick="sc('lf')">คุณสมบัติ</button>
+      <button class="lk" onclick="sc('lp')">ตัวอย่างหน้าจอ</button>
+      <button class="b" onclick="enter(false)">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+  <div class="hero2">
+    <div class="h2-in">
+      <div class="h2-l">
+        <span class="h2-bd">โปรเจกต์เพื่อการศึกษา · มหาวิทยาลัยหอการค้าไทย</span>
+        <h1>PWF Accounting<i>.</i></h1>
+        <p>ระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม สำหรับกิจการซื้อมาขายไป ผ่านรายการไปบัญชีแยกประเภท บัญชีย่อย และงบการเงินอัตโนมัติ</p>
+        <ul class="h2-ul">
+          <li>รองรับหลายกิจการ สลับและเพิ่มกิจการใหม่ได้ทันที</li>
+          <li>คำนวณภาษีมูลค่าเพิ่ม (VAT 7%) และลงบัญชีภาษีซื้อ-ขายอัตโนมัติ</li>
+          <li>ซิงก์ข้อมูลแบบเรียลไทม์ ใช้งานได้ทั้งคอมพิวเตอร์และมือถือ</li>
+        </ul>
+        <div class="h2-btns">
+          <button class="b" onclick="enter(false)">เริ่มต้นใช้งาน →</button>
+          <button class="o" onclick="landLoad()">โหลดตัวอย่างรายการค้า</button>
+        </div>
+      </div>
+      <div class="h2-r">
+        <div class="win" id="lp">
+          <div class="wb"><i></i><i></i><i></i><span>${nm} · ภาพรวมระบบ</span></div>
+          <div class="wc">
+            <div class="chips">${MENU.map(m => `<span>${m.n}</span>`).join("")}</div>
+            <div class="st">${(AUTH ? st : st.map(s => [s[0], "••••••"])).map(s => `<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join("")}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="feat2" id="lf">
+    <h2>คุณสมบัติหลักของระบบ</h2>
+    <p class="fsub">ออกแบบให้ใช้งานง่าย ตรวจสอบความถูกต้องทางบัญชีได้ทุกขั้นตอน</p>
+    <div class="fg2">${ft.map(f => `<div class="fc2"><div class="fic">${f[0]}</div><b>${f[1]}</b><span class="why">${f[2]}</span></div>`).join("")}</div>
+  </div>
+  <div class="lfoot2">
+    <div class="lf-in">
+      <div>
+        <h3>เกี่ยวกับ PWF Accounting</h3>
+        ระบบบัญชีจำลอง PWF Accounting ถูกจัดทำขึ้นเพื่อการศึกษาในรายวิชา <b>AC101-55 การบัญชีเบื้องต้น</b> มหาวิทยาลัยหอการค้าไทย<br>
+        <span class="lf-warn">ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ห้ามนำไปใช้ในเชิงพาณิชย์โดยเด็ดขาด</span>
+      </div>
+      <div>
+        <h3>คณะผู้จัดทำ (นักศึกษามหาวิทยาลัยหอการค้าไทย)</h3>
+        • นายพีระ พรคุณพระ (แพน) 2610211100034 (2610211100034@live4.utcc.ac.th)<br>
+        • นายณัฐพงศ์ โอ่งเคลือบ (วินเนอร์) 2610211100035 (2610211100035@live4.utcc.ac.th)<br>
+        • นายธนวัฒน์ เฉิดสถิตย์ (ฟลุ๊ค) 2610211100040 (2610211100040@live4.utcc.ac.th)
+      </div>
+    </div>
+    <div class="lf-bot">
+      <span>© 2026 PWF Accounting · UTCC AC101-55</span>
+      <span>จัดทำเพื่อการศึกษาเท่านั้น</span>
+    </div>
+  </div>`;
+};
+if (LAND) render();
+</script>
 </body>
 </html>
