@@ -808,5 +808,164 @@ submitE = function(j) {
   }
 };
 </script>
+ <style>
+#co,#cs{cursor:pointer}
+#co:hover{color:var(--at)}
+#coModal{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+#coModal.open{display:flex}
+.cm-box{background:#fff;border:1px solid var(--ln);border-radius:12px;max-width:440px;width:100%;padding:20px;box-shadow:0 12px 32px #0003}
+.cm-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.cm-item:hover{background:var(--ac2)}
+.cm-item.on{border-color:var(--ac);background:var(--ac2);font-weight:700}
+</style>
+<div id="coModal" onclick="if(event.target===this)closeCoModal()"></div>
+<script>
+firebase.initializeApp({
+  databaseURL: "https://pwfaccounting-default-rtdb.asia-southeast1.firebasedatabase.app/"
+});
+const rootRef = firebase.database();
+let CID = localStorage.getItem("sj-cid") || "default";
+let COMPS = { default: CO.name || "ร้าน ACC COMPUTER" };
+let activeRef = null;
+let isLocalWrite = false;
+
+function getCoRef(id) {
+  return id === "default" ? rootRef.ref("pwf_accounting") : rootRef.ref("pwf_accounting_data/" + id);
+}
+
+// ฟังการเปลี่ยนแปลงรายชื่อกิจการทั้งหมด
+rootRef.ref("pwf_companies").on("value", snap => {
+  const v = snap.val();
+  if (v) {
+    COMPS = v;
+  } else {
+    rootRef.ref("pwf_companies/default").set(CO.name || "ร้าน ACC COMPUTER");
+  }
+  if (document.getElementById("coModal").classList.contains("open")) renderCoModal();
+});
+
+// เชื่อมต่อฐานข้อมูลตามกิจการที่เลือก
+function bindCompany(id) {
+  if (activeRef) activeRef.off("value");
+  CID = id;
+  try { localStorage.setItem("sj-cid", id); } catch(e) {}
+  activeRef = getCoRef(id);
+  activeRef.on("value", snap => {
+    if (isLocalWrite) return;
+    const d = snap.val();
+    if (!d) {
+      ACC = DEF.map(a => a.slice());
+      CO = { name: COMPS[CID] || "กิจการใหม่", owner: "", addr: "", year: "2569" };
+      E = [];
+    } else {
+      try { ACC = d.acc ? JSON.parse(d.acc) : DEF.map(a => a.slice()); } catch(e) { ACC = DEF.map(a => a.slice()); }
+      try { CO = Object.assign({ name: COMPS[CID] || "กิจการใหม่", owner: "", addr: "", year: "2569" }, d.co ? JSON.parse(d.co) : {}); } catch(e) {}
+      try { E = d.e ? JSON.parse(d.e) : []; } catch(e) { E = []; }
+    }
+    rebuild();
+    render();
+  });
+}
+
+const _oldSave = save;
+save = function() {
+  _oldSave();
+  if (!activeRef) return;
+  isLocalWrite = true;
+  activeRef.child("e").set(JSON.stringify(E));
+  isLocalWrite = false;
+};
+
+const _oldSaveA = saveA;
+saveA = function() {
+  _oldSaveA();
+  if (!activeRef) return;
+  isLocalWrite = true;
+  activeRef.child("acc").set(JSON.stringify(ACC));
+  activeRef.child("co").set(JSON.stringify(CO));
+  rootRef.ref("pwf_companies/" + CID).set(CO.name || "ไม่ระบุชื่อกิจการ");
+  isLocalWrite = false;
+};
+
+// ทำให้ชื่อกิจการและคำอธิบายด้านบนกดได้
+const _oldHdr = hdr;
+hdr = function() {
+  _oldHdr();
+  const h1 = document.getElementById("co"), sub = document.getElementById("cs");
+  if (h1) {
+    h1.textContent = (CO.name || "ระบบบัญชีสมุดรายวันเฉพาะ") + " ▾";
+    h1.title = "คลิกเพื่อสลับหรือเพิ่มกิจการ";
+    h1.onclick = openCoModal;
+  }
+  if (sub) {
+    sub.title = "คลิกเพื่อสลับหรือเพิ่มกิจการ";
+    sub.onclick = openCoModal;
+  }
+};
+
+function openCoModal() {
+  renderCoModal();
+  document.getElementById("coModal").classList.add("open");
+}
+function closeCoModal() {
+  document.getElementById("coModal").classList.remove("open");
+}
+
+function renderCoModal() {
+  const keys = Object.keys(COMPS);
+  let h = `<div class="cm-box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">สลับกิจการ</h2><button class="x" onclick="closeCoModal()">✕</button></div>`;
+  keys.forEach(k => {
+    const active = k === CID;
+    h += `<div class="cm-item${active ? " on" : ""}" onclick="switchCo('${k}')">
+      <span>${cl(COMPS[k])} ${active ? '<span class="pill">ใช้งานอยู่</span>' : ""}</span>
+      ${k !== "default" ? `<button class="x" title="ลบกิจการนี้" onclick="event.stopPropagation();deleteCo('${k}')">✕</button>` : ""}
+    </div>`;
+  });
+  h += `<hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">
+    <label>เพิ่มกิจการใหม่<input id="newCoName" placeholder="เช่น ร้านสมชายการค้า" onkeydown="if(event.key=='Enter')createCo()"></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="o" onclick="closeCoModal()">ปิด</button>
+      <button class="b" onclick="createCo()">+ เพิ่มกิจการ</button>
+    </div></div>`;
+  document.getElementById("coModal").innerHTML = h;
+}
+
+function switchCo(id) {
+  closeCoModal();
+  if (id === CID) return;
+  msg = "สลับไปกิจการ: " + (COMPS[id] || "");
+  mt = "ok";
+  bindCompany(id);
+}
+
+function createCo() {
+  const inp = document.getElementById("newCoName");
+  const name = cl(inp ? inp.value : "").trim();
+  if (!name) return;
+  const id = "co_" + Date.now();
+  const initCO = { name, owner: "", addr: "", year: "2569" };
+  rootRef.ref("pwf_companies/" + id).set(name);
+  getCoRef(id).set({
+    acc: JSON.stringify(DEF),
+    co: JSON.stringify(initCO),
+    e: "[]"
+  });
+  closeCoModal();
+  msg = "สร้างและสลับไปกิจการ " + name + " แล้ว";
+  mt = "ok";
+  bindCompany(id);
+}
+
+function deleteCo(id) {
+  if (id === "default") return;
+  if (!confirm("ต้องการลบกิจการ '" + COMPS[id] + "' และข้อมูลบัญชีทั้งหมดของกิจการนี้ใช่หรือไม่?")) return;
+  rootRef.ref("pwf_companies/" + id).remove();
+  getCoRef(id).remove();
+  if (CID === id) bindCompany("default");
+  else renderCoModal();
+}
+
+bindCompany(CID);
+</script>
 </body>
 </html>
