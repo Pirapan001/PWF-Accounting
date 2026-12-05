@@ -165,10 +165,10 @@ section{border-radius:12px;box-shadow:0 1px 2px #0000000a}
 <footer>ผ่านรายการอัตโนมัติไปบัญชีแยกประเภททั่วไปและบัญชีย่อยลูกหนี้/เจ้าหนี้ทุกครั้งที่บันทึก · ข้อมูลเก็บในเบราว์เซอร์ของผู้ใช้เท่านั้น</footer>
 <script>
 const DEF=[["1110","เงินสด","A"],["1120","เงินฝากธนาคาร","A"],["1130","ลูกหนี้การค้า","A"],["1140","สินค้าคงเหลือ","A"],["1210","อุปกรณ์ร้านค้า","A"],["2110","เจ้าหนี้การค้า","L"],["2120","เงินกู้ยืมระยะสั้น","L"],["3110","ทุน-เจ้าของ","E"],["3120","ถอนใช้ส่วนตัว","D"],["4110","ขาย","R"],["4120","ขาย-รับคืนและส่วนลด","X"],["4210","รายได้อื่น","R"],["5110","ซื้อ","X"],["5120","ซื้อ-ส่งคืนและส่วนลด","R"],["5210","ค่าเช่า","X"],["5220","เงินเดือน","X"],["5230","ค่าสาธารณูปโภค","X"],["5240","ค่าขนส่งออก","X"],["5250","ดอกเบี้ยจ่าย","X"],["5130","ค่าขนส่งเข้า","X"],["5260","ค่าใช้จ่ายเบ็ดเตล็ด","X"]];
-let ACC=[],NM={},TY={},CO={name:"ร้าน ACC COMPUTER",owner:"",addr:"",year:"2569"};
+let ACC=[],NM={},TY={},CO={name:"PWF Accounting",owner:"",addr:"",year:"2569"};
 try{ACC=JSON.parse(localStorage.getItem("sj-acc")||"null")||DEF.map(a=>a.slice())}catch(e){ACC=DEF.map(a=>a.slice())}
 try{CO=Object.assign(CO,JSON.parse(localStorage.getItem("sj-co")||"{}"))}catch(e){}
-if(!CO.name||CO.name=="ร้านใจดีมาร์ท (สมมติ)")CO.name="ร้าน ACC COMPUTER";
+if(!CO.name||CO.name=="ร้านใจดีมาร์ท (สมมติ)")CO.name="PWF Accounting";
 function rebuild(){ACC.sort((a,b)=>a[0].localeCompare(b[0]));NM=Object.fromEntries(ACC.map(a=>[a[0],a[1]]));TY=Object.fromEntries(ACC.map(a=>[a[0],a[2]]))}
 function saveA(){try{localStorage.setItem("sj-acc",JSON.stringify(ACC));localStorage.setItem("sj-co",JSON.stringify(CO))}catch(e){}}
 rebuild();
@@ -509,10 +509,10 @@ function enter(s){if(!AUTH){PEND=s?"s":"";LAND=false;LOGIN=true;render();window.
 function toLand(){LAND=true;LOGIN=false;render();window.scrollTo(0,0)}
 function sc(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function landHTML(){
- const nm=CO.name||"ร้าน ACC COMPUTER",L=ledger(),b=k=>(L[k]||[]).reduce((s,x)=>s+x.dr-x.cr,0),
+ const nm=CO.name||"PWF Accounting",L=ledger(),b=k=>(L[k]||[]).reduce((s,x)=>s+x.dr-x.cr,0),
  ft=[["สมุดรายวัน 5 เล่ม","ซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป มีเมนูบันทึกแยกกัน"],["ระบบเลือกสมุดให้","ดูว่ามีการรับหรือจ่ายเงินจริงหรือไม่ แล้วเลือกสมุดและสร้างเดบิต/เครดิตให้"],["ผ่านรายการอัตโนมัติ","ไปบัญชีแยกประเภททั่วไปและบัญชีย่อยลูกหนี้/เจ้าหนี้ทันที"],["งบทดลองพร้อมแจ้งเตือน","เตือนเมื่อเดบิตไม่เท่าเครดิต หรือบัญชีย่อยไม่ตรงบัญชีคุม"],["เงื่อนไขชำระหนี้","กำหนด 2/10,n/30 ระบบคำนวณวันครบกำหนดและส่วนลด"],["งบการเงิน","งบกำไรขาดทุนและงบแสดงฐานะการเงินจากรายการที่บันทึกจริง"]],
  st=[["เงินสดคงเหลือ",fm(b("1110"))],["ลูกหนี้การค้า",fm(b("1130"))],["เจ้าหนี้การค้า",fm(-b("2110"))],["รายการที่บันทึก",E.length+" รายการ"]];
- return `<div class="lnav"><b class="lg"><span></span>ACC COMPUTER</b><div class="ll"><button class="lk" onclick="sc('lf')">คุณสมบัติ</button><button class="lk" onclick="sc('lp')">ตัวอย่างหน้าจอ</button><button class="b" onclick="enter(false)">เข้าสู่ระบบ</button></div></div>
+ return `<div class="lnav"><b class="lg"><span></span>PWF Accounting</b><div class="ll"><button class="lk" onclick="sc('lf')">คุณสมบัติ</button><button class="lk" onclick="sc('lp')">ตัวอย่างหน้าจอ</button><button class="b" onclick="enter(false)">เข้าสู่ระบบ</button></div></div>
  <div class="hero"><span class="bd">AC101 · กิจการสมมติ ร้านค้าปลีก ซื้อมาขายไป (ไม่มี VAT)</span><h1>${nm}<i>.</i></h1><p>ระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม ผ่านรายการไปบัญชีแยกประเภท บัญชีย่อย และงบทดลองโดยอัตโนมัติ</p><div class="hb"><button class="b" onclick="enter(false)">เริ่มต้นใช้งาน →</button><button class="o" onclick="landLoad()">โหลดตัวอย่างรายการค้า</button><button class="lk" onclick="sc('lf')">ดูคุณสมบัติ →</button></div></div>
  <div class="win rv" id="lp"><div class="wb"><i></i><i></i><i></i><span>${nm} · หน้าหลักของระบบ</span></div><div class="wc"><div class="chips">${MENU.map(m=>`<span>${m.n}</span>`).join("")}</div><div class="st">${(AUTH?st:st.map(s=>[s[0],"••••••"])).map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join("")}</div></div></div>
  <div class="feat" id="lf"><h2>คุณสมบัติระบบ</h2><div class="cards">${ft.map(f=>`<div class="fc rv"><b>${f[0]}</b><span class="why">${f[1]}</span></div>`).join("")}</div></div>
@@ -544,11 +544,11 @@ function notifs(){
  aging("1130").filter(i=>i.due&&i.due<td).forEach(i=>out.push(["wn","ลูกหนี้ค้างชำระ: "+i.p+" "+fm(i.rem)+" บาท (เลขที่ "+i.e.no+" ครบกำหนด "+fd(i.due)+" เกินกำหนด "+dy(i.due)+" วัน)","SA"]));
  aging("2110").filter(i=>i.due&&i.due<=ad(td,7)).forEach(i=>{const d=dy(i.due);out.push(["wn","เจ้าหนี้ถึงกำหนดชำระ: "+i.p+" "+fm(i.rem)+" บาท (เลขที่ "+i.e.no+" กำหนด "+fd(i.due)+(d>0?" เกินกำหนด "+d+" วัน":d==0?" ครบกำหนดวันนี้":" อีก "+(-d)+" วัน")+")","SP"])});
  return out}
-function infoH(){const r=[["ชื่อกิจการ",CO.name||"ACC COMPUTER"],["ประเภทธุรกิจ","ร้านค้าปลีก ประเภทธุรกิจซื้อมาขายไป"],["ระบบบันทึกสินค้าคงเหลือ","Periodic Inventory System"],["ภาษีมูลค่าเพิ่ม",CO.vat?"จดทะเบียน VAT (7%)":"ไม่ได้จดทะเบียน VAT"],["ระบบสมุดรายวัน","สมุดรายวันเฉพาะ 5 เล่ม"]],p=pv();
+function infoH(){const r=[["ชื่อกิจการ",CO.name||"PWF Accounting"],["ประเภทธุรกิจ","ร้านค้าปลีก ประเภทธุรกิจซื้อมาขายไป"],["ระบบบันทึกสินค้าคงเหลือ","Periodic Inventory System"],["ภาษีมูลค่าเพิ่ม",CO.vat?"จดทะเบียน VAT (7%)":"ไม่ได้จดทะเบียน VAT"],["ระบบสมุดรายวัน","สมุดรายวันเฉพาะ 5 เล่ม"]],p=pv();
  return `<div class="dg"><section><h2>ข้อมูลกิจการ</h2>${r.map(x=>`<div class="ir"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</section><section><h2>รอบระยะเวลาบัญชี</h2><p class="pl">${perLabel()}</p><div class="g"><label>เดือน<select id="pm" onchange="setPer()"><option value="">ทั้งปี</option>${MF.map((m,i)=>`<option value="${i+1}"${p.m==String(i+1)?" selected":""}>${m}</option>`).join("")}</select></label><label>ปี พ.ศ.<input id="py" type="number" value="${p.y||String(new Date().getFullYear()+543)}" onchange="setPer()"></label></div><p class="qa"><button class="o" onclick="perLatest()">เดือนล่าสุดที่มีรายการ</button>${CO.pStart&&CO.pEnd?`<button class="o" onclick="perSet()">ตามรอบบัญชีที่ตั้งค่า</button>`:""}<button class="o" onclick="perAll()">ทั้งหมด</button></p><p class="why">แดชบอร์ด งบทดลอง รายงานรายได้/ค่าใช้จ่าย และงบการเงินเปลี่ยนตามช่วงที่เลือก</p></section></div>`}
 function quickH(){return `<section><h2>ทางลัด</h2><div class="qa"><button class="b" onclick="go('AUTO')">บันทึกรายการค้า</button>${[["ดูสมุดรายวัน","m_jr"],["ดูรายการแยกประเภท","L"],["ดูงบทดลอง","TB"],["ดูงบการเงิน","m_fs"]].map(x=>`<button class="o" onclick="go('${x[1]}')">${x[0]}</button>`).join("")}</div></section>`}
 function notifH(){const n=notifs();return `<section><h2>การแจ้งเตือน ${n.length?`<span class="pill">${n.length}</span>`:""}</h2>`+(n.length?n.slice(0,8).map(x=>`<div class="msg ${x[0]=="er"?"er":"wn"} nf"><span>${x[1]}</span><button class="o" onclick="go('${x[2]}')">ดู</button></div>`).join("")+(n.length>8?`<p class="why">และอีก ${n.length-8} รายการ</p>`:""):`<p class="why">ไม่มีรายการแจ้งเตือนในขณะนี้</p>`)+`</section>`}
-function loginHTML(){return `<div class="lnav"><b class="lg"><span></span>ACC COMPUTER</b><button class="lk" onclick="toLand()">← กลับหน้าแรก</button></div><div class="lgw"><div class="lgc"><h2>เข้าสู่ระบบ</h2><p class="why">${CO.name||"ร้าน ACC COMPUTER"} · ระบบบัญชีสมุดรายวันเฉพาะ</p><label>ชื่อผู้ใช้ (Username)<input id="lu" autocomplete="username" onkeydown="if(event.key=='Enter')doLogin()"></label><label>รหัสผ่าน (Password)<input id="lpw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()"></label><div id="lerr"></div><p><button class="b" onclick="doLogin()">เข้าสู่ระบบ</button></p></div></div>`}
+function loginHTML(){return `<div class="lnav"><b class="lg"><span></span>PWF Accounting</b><button class="lk" onclick="toLand()">← กลับหน้าแรก</button></div><div class="lgw"><div class="lgc"><h2>เข้าสู่ระบบ</h2><p class="why">${CO.name||"PWF Accounting"} · ระบบบัญชีสมุดรายวันเฉพาะ</p><label>ชื่อผู้ใช้ (Username)<input id="lu" autocomplete="username" onkeydown="if(event.key=='Enter')doLogin()"></label><label>รหัสผ่าน (Password)<input id="lpw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()"></label><div id="lerr"></div><p><button class="b" onclick="doLogin()">เข้าสู่ระบบ</button></p></div></div>`}
 function doLogin(){const u=document.getElementById("lu").value.trim(),p=document.getElementById("lpw").value;
  if(u==="Utcc69"&&p==="Acc2026"){AUTH=true;try{sessionStorage.setItem("sj-auth","1")}catch(e){}LOGIN=false;LAND=false;tab="H";msg="เข้าสู่ระบบสำเร็จ";mt="ok";if(PEND=="s"){PEND="";loadS()}else{render();window.scrollTo(0,0)}}
  else{document.getElementById("lerr").innerHTML=`<div class="msg er shake">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>`;document.getElementById("lpw").value=""}}
@@ -557,7 +557,7 @@ let JF={q:"",f:"",t:"",min:"",j:"",a:""};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 function tsb(){document.body.classList.toggle("sbo")}
 function sbH(){const cm=curMain(),gi={inc:"↗",exp:"↘",jr:"▤",lg:"☷",tb:"⚖",fs:"◧",st:"⚙"};
- let h=`<div class="sbb"><span></span><div><b>ACC COMPUTER</b><small>ระบบบัญชีสมุดรายวัน</small></div></div><button class="si${tab=="H"?" on":""}" onclick="go('H')"><span class="gi">⌂</span>หน้าหลัก</button>`;
+ let h=`<div class="sbb"><span></span><div><b>PWF Accounting</b><small>ระบบบัญชีสมุดรายวัน</small></div></div><button class="si${tab=="H"?" on":""}" onclick="go('H')"><span class="gi">⌂</span>หน้าหลัก</button>`;
  MENU.forEach(m=>{const id="m_"+m.id,cur=cm==id;h+=`<button class="si gp${cur?" cur":""}${tab==id?" on":""}" onclick="go('${id}')"><span class="gi">${gi[m.id]}</span>${m.n}</button>`;if(cur||tab==id)h+=m.s.map(s=>`<button class="si ss${tab==s[0]?" on":""}" onclick="go('${s[0]}')">${s[1]}</button>`).join("")});
  return h+`<div class="sbf">ผู้ใช้: Utcc69<br><button class="lk" onclick="logout()">ออกจากระบบ</button></div>`}
 function fbar(){return `<div class="fb"><input id="jq" placeholder="ค้นหา เลขที่ / คำอธิบาย / ชื่อ / บัญชี" value="${esc(JF.q)}" oninput="jfSet()"><input id="jfrom" type="date" value="${JF.f}" onchange="jfSet()" title="ตั้งแต่วันที่"><input id="jto" type="date" value="${JF.t}" onchange="jfSet()" title="ถึงวันที่"><input id="jmin" type="number" placeholder="ยอดขั้นต่ำ" value="${JF.min}" onchange="jfSet()"><button class="o" onclick="jfReset()">รีเซ็ต</button><span id="fc" class="why"></span></div>`}
@@ -605,7 +605,7 @@ function animNums(root){
  items.forEach(it=>{it[0].textContent=fmt(it,0)});
  const step=now=>{const p=Math.min(1,(now-t0)/1000),k=1-Math.pow(1-p,3);items.forEach(it=>{it[0].textContent=fmt(it,it[1]*k)});if(p<1)requestAnimationFrame(step)};
  requestAnimationFrame(step)}
-function render(){if(!AUTH&&!LAND)LOGIN=true;document.body.classList.toggle("inland",LAND||LOGIN);if(LOGIN){document.title=(CO.name||"ร้าน ACC COMPUTER")+" - เข้าสู่ระบบ";document.getElementById("land").innerHTML=loginHTML();if(msg){toast(msg,mt);msg=""}return}if(LAND){document.title=(CO.name||"ร้าน ACC COMPUTER")+" - ระบบบัญชีสมุดรายวันเฉพาะ";document.getElementById("land").innerHTML=landHTML();revealInit();if(ANIM){ANIM=false;animNums(document.getElementById("land"))}if(msg){toast(msg,mt);msg=""}return}
+function render(){if(!AUTH&&!LAND)LOGIN=true;document.body.classList.toggle("inland",LAND||LOGIN);if(LOGIN){document.title=(CO.name||"PWF Accounting")+" - เข้าสู่ระบบ";document.getElementById("land").innerHTML=loginHTML();if(msg){toast(msg,mt);msg=""}return}if(LAND){document.title=(CO.name||"PWF Accounting")+" - ระบบบัญชีสมุดรายวันเฉพาะ";document.getElementById("land").innerHTML=landHTML();revealInit();if(ANIM){ANIM=false;animNums(document.getElementById("land"))}if(msg){toast(msg,mt);msg=""}return}
  const T=["H"].concat(Object.keys(JN),["L","SL","TB","IS","BS","ST"]),LB={L:"บัญชีแยกประเภททั่วไป",SL:"บัญชีย่อยลูกหนี้/เจ้าหนี้",TB:"งบทดลอง",H:"หน้าหลัก",IS:"งบกำไรขาดทุน",BS:"งบแสดงฐานะการเงิน",ST:"ตั้งค่ากิจการและผังบัญชี"};
  hdr();document.getElementById("nav").innerHTML=sbH();
  const pl=[...new Set(E.flatMap(e=>e.lines.map(l=>l[3])).filter(Boolean).concat((CO.parties||[]).map(p=>p[0])))];
@@ -615,7 +615,7 @@ function render(){if(!AUTH&&!LAND)LOGIN=true;document.body.classList.toggle("inl
  else h+=page();
  document.getElementById("main").innerHTML=h;if(JN[tab]){const f=document.getElementById("fd"),n=document.getElementById("fn");n.addEventListener("input",()=>{n.dataset.m=1});f.addEventListener("input",()=>{if(!n.dataset.m&&f.value)n.value=nextNo(tab,f.value)})}if(tab=="P"||tab=="S"){["fd","ftm","fa"].forEach(i=>document.getElementById(i).addEventListener("input",tprev));tprev()}if(ANIM){ANIM=false;animNums(document.getElementById("main"))}if(JN[tab]||tab=="TX")jfApply();if(msg){toast(msg,mt);msg=""}}
 function loadS(){
- ANIM=true;HL=null;DEF.forEach(d=>{if(!ACC.some(a=>a[0]==d[0]))ACC.push(d.slice())});rebuild();if(!CO.name)CO.name="ร้าน ACC COMPUTER";if(!CO.owner)CO.owner="นายตัวอย่าง สมมติ";if(!CO.endInv)CO.endInv=60000;saveA();
+ ANIM=true;HL=null;DEF.forEach(d=>{if(!ACC.some(a=>a[0]==d[0]))ACC.push(d.slice())});rebuild();if(!CO.name)CO.name="PWF Accounting";if(!CO.owner)CO.owner="นายตัวอย่าง สมมติ";if(!CO.endInv)CO.endInv=60000;saveA();
  const A="บริษัท เอ จำกัด (สมมติ)",B="ร้านบี เทรดดิ้ง (สมมติ)",X="คุณสมชาย (สมมติ)",Y="คุณสมหญิง (สมมติ)";
  const S=[
  ["R","2026-11-01","เจ้าของนำเงินสดมาลงทุน","ได้รับเงินสด จึงบันทึกในสมุดรับเงิน",[["1110",300000,0],["3110",0,300000]]],
@@ -659,7 +659,7 @@ firebase.initializeApp({
 });
 const rootRef = firebase.database();
 let CID = localStorage.getItem("sj-cid") || "default";
-let COMPS = { default: CO.name || "ร้าน ACC COMPUTER" };
+let COMPS = { default: CO.name || "PWF Accounting" };
 let activeRef = null;
 let isLocalWrite = false;
 
@@ -670,7 +670,7 @@ function getCoRef(id) {
 rootRef.ref("pwf_companies").on("value", snap => {
   const v = snap.val();
   if (v) COMPS = v;
-  else rootRef.ref("pwf_companies/default").set(CO.name || "ร้าน ACC COMPUTER");
+  else rootRef.ref("pwf_companies/default").set(CO.name || "PWF Accounting");
   if (document.getElementById("coModal").classList.contains("open")) renderCoModal();
 });
 
