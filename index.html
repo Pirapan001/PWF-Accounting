@@ -958,85 +958,423 @@ submitE = function(j) {
 .lf-warn{color:#ff8a80;font-weight:600}
 @media (max-width:820px){.h2-in,.lf-in{grid-template-columns:1fr}}
 </style>
+<!-- อัปเกรดหน้าแรกสไตล์ Dark Mode Fintech (แนวที่ 2) -->
+<style>
+/* 1. รีเซ็ตตัวแปรสีสำหรับหน้าแรก (ทับสีเก่าเฉพาะตอนแสดงหน้าแรก) */
+.inland {
+  --bg: #0b0f17;
+  --sf: #111521;
+  --tx: #f3f4f6;
+  --mu: #9ca3af;
+  --ln: #1f293d;
+  --ac: #f59e0b; /* สีทอง */
+  --ac2: #1e1b15;
+  --at: #fbbf24;
+  --ok: #10b981; /* สีเขียวมรกต */
+  --ok2: #064e3b;
+  background-color: #0b0f17 !important;
+}
+
+/* 2. ดีไซน์สไตล์ Dark Mode & Glassmorphic */
+.ltop2 {
+  background: #080b11;
+  color: #9ca3af;
+  font-size: 0.82rem;
+  padding: 10px 16px;
+  text-align: center;
+  border-bottom: 1px solid #1e293b;
+}
+.ltop2 b { color: #f59e0b; }
+.lnav3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+.lg3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+}
+.lg3 span {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #10b981 0%, #f59e0b 100%);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+/* Hero ส่วนหัว */
+.hero3 {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 16px 80px;
+  background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+}
+.h3-in {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+.h3-l h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.15;
+  margin: 16px 0;
+  color: #fff;
+  font-weight: 800;
+}
+.h3-l h1 i {
+  background: linear-gradient(135deg, #fbbf24 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: normal;
+}
+.h3-l p {
+  color: #9ca3af;
+  font-size: 1.15rem;
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+.h3-bd {
+  display: inline-block;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #f59e0b;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.h3-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: grid;
+  gap: 10px;
+  color: #d1d5db;
+  font-size: 1rem;
+}
+.h3-ul li { display: flex; align-items: center; gap: 8px; }
+.h3-ul li::before {
+  content: "✓";
+  color: #10b981;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* ปุ่มต่าง ๆ ใน Dark Mode */
+button.b3 {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0b0f17;
+  border: 0;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+  transition: all 0.2s;
+}
+button.b3:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.4);
+}
+button.b3:active { transform: translateY(0); }
+
+button.o3 {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 11px 26px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+button.o3:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: #fff;
+}
+
+/* พรีวิวหน้าต่าง Glassmorphic */
+.win3 {
+  background: rgba(17, 21, 33, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.wb3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: rgba(8, 11, 17, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+.wb3 i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.wb3 i:nth-child(1) { background: #ef4444; }
+.wb3 i:nth-child(2) { background: #f59e0b; }
+.wb3 i:nth-child(3) { background: #10b981; }
+.wb3 span { margin-left: 4px; color: #9ca3af; }
+.wc3 { padding: 24px; }
+
+/* Grid ภาพรวมระบบ */
+.st3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.st3 div {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 14px;
+}
+.st3 small { color: #9ca3af; font-size: 0.8rem; display: block; margin-bottom: 4px; }
+.st3 b { color: #fff; font-size: 1.3rem; }
+.st3 div:first-child b { color: #10b981; } /* ยอดเงินมรกต */
+.st3 div:nth-child(2) b { color: #fbbf24; } /* ลูกหนี้ทอง */
+
+/* ฟีเจอร์การ์ด */
+.feat3 {
+  max-width: 1100px;
+  margin: 64px auto;
+  padding: 0 16px;
+}
+.feat3 h2 { text-align: center; font-size: 1.8rem; color: #fff; margin-bottom: 8px; }
+.feat3 .fsub { text-align: center; color: #9ca3af; margin-bottom: 40px; }
+.fg3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.fc3 {
+  background: rgba(17, 21, 33, 0.4);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+.fc3:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.2);
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.05);
+}
+.fic3 {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+.fc3:nth-child(even) .fic3 {
+  background: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.15);
+}
+.fc3 b { display: block; font-size: 1.15rem; color: #fff; margin-bottom: 8px; }
+.fc3 span { color: #9ca3af; font-size: 0.92rem; line-height: 1.5; display: block; }
+
+/* หน้าต่างเครดิตล่างสุด */
+.lfoot3 {
+  background: #080b11;
+  color: #9ca3af;
+  padding: 48px 16px 32px;
+  border-top: 1px solid #1e293b;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.lf-in3 {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #1e293b;
+}
+.lfoot3 h3 { color: #fff; margin: 0 0 12px; font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.lfoot3 h3::before { content: ""; display: inline-block; width: 4px; height: 16px; background: #fbbf24; border-radius: 2px; }
+.lfoot3 h3.tm::before { background: #10b981; }
+.lf-warn { color: #f87171; font-weight: 600; display: block; margin-top: 12px; }
+.lf-bot3 {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+/* ล็อคอินสไตล์ดาร์คโหมด */
+.lgw3 {
+  background: #0b0f17;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 40px 16px;
+}
+.lgc3 {
+  background: #111521;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+.lgc3 h2 { color: #fff; margin-bottom: 4px; font-weight: 700; }
+.lgc3 input {
+  background: #080b11;
+  border: 1px solid #1f293d;
+  color: #fff;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+.lgc3 input:focus-visible { outline: 2px solid #f59e0b; }
+
+@media (max-width: 820px) {
+  .h3-in, .lf-in3 { grid-template-columns: 1fr; }
+  .h3-l { text-align: center; }
+  .h3-ul { justify-content: center; }
+  .h3-btns { justify-content: center; }
+}
+</style>
+
 <script>
+// ทับฟังก์ชัน landHTML เพื่อเปลี่ยนโฉม Landing Page เป็นแบบที่ 2 (Dark Mode Fintech)
 landHTML = function() {
   const nm = CO.name || "PWF Accounting", L = ledger(), b = k => (L[k] || []).reduce((s, x) => s + x.dr - x.cr, 0);
   const ft = [
-    ["▤", "สมุดรายวันเฉพาะ 5 เล่ม", "แยกบันทึกซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป ครบตามหลักบัญชี"],
-    ["⚡", "ระบบเลือกสมุดอัตโนมัติ", "วิเคราะห์การรับ-จ่ายเงินจริง แล้วเลือกสมุดและลงเดบิต/เครดิตให้ทันที"],
-    ["🧾", "รองรับ VAT 7% อัตโนมัติ", "ติ๊กเลือกภาษีซื้อ-ภาษีขาย คำนวณ 7% อัตโนมัติหรือแก้ตัวเลขเองได้"],
-    ["🏢", "รองรับหลายกิจการ", "สลับ เพิ่ม หรือลบกิจการได้อิสระ ซิงก์ข้อมูลผ่านฐานข้อมูลออนไลน์"],
-    ["⚖", "งบทดลองพร้อมแจ้งเตือน", "ตรวจสอบยอดเดบิต-เครดิต และแจ้งเตือนทันทีเมื่อบัญชีไม่สมดุล"],
-    ["📊", "งบการเงินครบชุด", "ออกงบกำไรขาดทุนและงบแสดงฐานะการเงินจากรายการที่บันทึกจริง"]
+    ["▤", "สมุดรายวันเฉพาะ 5 เล่ม", "บันทึกซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป แยกเล่มตามระบบมาตรฐานสากล"],
+    ["⚡", "ระบบบันทึกอัตโนมัติ", "เพียงระบุประเภทรายการและวิธีกระทำ ระบบจะเลือกสมุด บันทึก เดบิต/เครดิต ให้ทันที"],
+    ["🧾", "รองรับ VAT 7% เต็มรูปแบบ", "มีช่อง ติ๊กภาษีมูลค่าเพิ่ม ช่วยคำนวณภาษีซื้อ ภาษีขาย และลงบันทึกบัญชีอัตโนมัติ"],
+    ["🏢", "ระบบสลับหลายกิจการ", "เพิ่มหรือย้ายกิจการได้ไม่จำกัด ซิงก์ฐานข้อมูลออนไลน์ ไม่สับสน"],
+    ["⚖", "งบทดลอง & ตรวจบัญชี", "ประมวลผลทันที และมีระบบแจ้งเตือนเมื่อยอดเดบิตไม่เท่าเครดิต บัญชีคุมไม่ตรงบัญชีย่อย"],
+    ["📊", "รายงานงบการเงินครบครัน", "ดูงบกำไรขาดทุน และงบแสดงฐานะการเงินได้ตลอดเวลา ปรับตามช่วงเวลาได้"]
   ];
+  
   const st = [
-    ["เงินสดคงเหลือ", fm(b("1110"))],
+    ["เงินสดและธนาคาร", fm(b("1110") + b("1120"))],
     ["ลูกหนี้การค้า", fm(b("1130"))],
     ["เจ้าหนี้การค้า", fm(-b("2110"))],
-    ["รายการที่บันทึก", E.length + " รายการ"]
+    ["รายการในระบบ", E.length + " รายการ"]
   ];
+
   return `
-  <div class="ltop"><b>AC101-55 การบัญชีเบื้องต้น</b> · ระบบบัญชีจำลองเพื่อการศึกษาและการส่งงานเท่านั้น ห้ามนำไปใช้ในเชิงพาณิชย์</div>
-  <div class="lnav2">
-    <b class="lg"><span></span>PWF Accounting</b>
+  <div class="ltop2"><b>AC101-55 การบัญชีเบื้องต้น</b> · ระบบบัญชีจำลองเพื่อการศึกษาและการส่งงานเท่านั้น ห้ามนำไปใช้งานในเชิงพาณิชย์</div>
+  <div class="lnav3">
+    <b class="lg3"><span></span>PWF Accounting</b>
     <div class="ll">
       <button class="lk" onclick="sc('lf')">คุณสมบัติ</button>
-      <button class="lk" onclick="sc('lp')">ตัวอย่างหน้าจอ</button>
-      <button class="b" onclick="enter(false)">เข้าสู่ระบบ</button>
+      <button class="lk" onclick="sc('lp')">หน้าต่างระบบ</button>
+      <button class="b3" style="padding:8px 18px;font-size:0.9rem" onclick="enter(false)">เข้าสู่ระบบ</button>
     </div>
   </div>
-  <div class="hero2">
-    <div class="h2-in">
-      <div class="h2-l">
-        <span class="h2-bd">โปรเจกต์เพื่อการศึกษา · มหาวิทยาลัยหอการค้าไทย</span>
+
+  <div class="hero3">
+    <div class="h3-in">
+      <div class="h3-l">
+        <span class="h3-bd">โครงการจำลองเพื่อการเรียนรู้ · มหาวิทยาลัยหอการค้าไทย</span>
         <h1>PWF Accounting<i>.</i></h1>
-        <p>ระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม สำหรับกิจการซื้อมาขายไป ผ่านรายการไปบัญชีแยกประเภท บัญชีย่อย และงบการเงินอัตโนมัติ</p>
-        <ul class="h2-ul">
-          <li>รองรับหลายกิจการ สลับและเพิ่มกิจการใหม่ได้ทันที</li>
-          <li>คำนวณภาษีมูลค่าเพิ่ม (VAT 7%) และลงบัญชีภาษีซื้อ-ขายอัตโนมัติ</li>
-          <li>ซิงก์ข้อมูลแบบเรียลไทม์ ใช้งานได้ทั้งคอมพิวเตอร์และมือถือ</li>
+        <p>ระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม ผ่านรายการไปบัญชีแยกประเภท บัญชีย่อย และงบการเงินอัตโนมัติ พร้อมตรวจยอดดุลยภาพทางบัญชีแบบเรียลไทม์</p>
+        <ul class="h3-ul">
+          <li>ผ่านรายการอัตโนมัติ ลดขั้นตอนการทำงานที่ซ้ำซ้อน</li>
+          <li>ระบบแจ้งเตือนอัจฉริยะ ป้องกันการลงสมุดผิดพลาด</li>
+          <li>รองรับการสลับกิจการและข้อมูลบัญชีหลายชุดพร้อมกัน</li>
         </ul>
         <div class="h2-btns">
-          <button class="b" onclick="enter(false)">เริ่มต้นใช้งาน →</button>
-          <button class="o" onclick="landLoad()">โหลดตัวอย่างรายการค้า</button>
+          <button class="b3" onclick="enter(false)">เริ่มต้นใช้งานฟรี →</button>
+          <button class="o3" onclick="landLoad()">โหลดตัวอย่างรายการค้า</button>
         </div>
       </div>
       <div class="h2-r">
-        <div class="win" id="lp">
-          <div class="wb"><i></i><i></i><i></i><span>${nm} · ภาพรวมระบบ</span></div>
-          <div class="wc">
-            <div class="chips">${MENU.map(m => `<span>${m.n}</span>`).join("")}</div>
-            <div class="st">${(AUTH ? st : st.map(s => [s[0], "••••••"])).map(s => `<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join("")}</div>
+        <div class="win3" id="lp">
+          <div class="wb3"><i></i><i></i><i></i><span>${nm} · แผงควบคุมและภาพรวมข้อมูล</span></div>
+          <div class="wc3">
+            <div class="chips" style="margin-bottom:18px">${MENU.map(m => `<span style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#fff">${m.n}</span>`).join("")}</div>
+            <div class="st3">${(AUTH ? st : st.map(s => [s[0], "••••••"])).map(s => `<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join("")}</div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="feat2" id="lf">
-    <h2>คุณสมบัติหลักของระบบ</h2>
-    <p class="fsub">ออกแบบให้ใช้งานง่าย ตรวจสอบความถูกต้องทางบัญชีได้ทุกขั้นตอน</p>
-    <div class="fg2">${ft.map(f => `<div class="fc2"><div class="fic">${f[0]}</div><b>${f[1]}</b><span class="why">${f[2]}</span></div>`).join("")}</div>
+
+  <div class="feat3" id="lf">
+    <h2>คุณสมบัติและระบบจัดการบัญชี</h2>
+    <p class="fsub">ควบคุมและตรวจสอบการลงบัญชีอย่างเป็นระบบตามมาตรฐานสมุดรายวันเฉพาะ</p>
+    <div class="fg3">${ft.map(f => `<div class="fc3"><div class="fic3">${f[0]}</div><b>${f[1]}</b><span>${f[2]}</span></div>`).join("")}</div>
   </div>
-  <div class="lfoot2">
-    <div class="lf-in">
+
+  <div class="lfoot3">
+    <div class="lf-in3">
       <div>
-        <h3>เกี่ยวกับ PWF Accounting</h3>
-        ระบบบัญชีจำลอง PWF Accounting ถูกจัดทำขึ้นเพื่อการศึกษาในรายวิชา <b>AC101-55 การบัญชีเบื้องต้น</b> มหาวิทยาลัยหอการค้าไทย<br>
-        <span class="lf-warn">ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ห้ามนำไปใช้ในเชิงพาณิชย์โดยเด็ดขาด</span>
+        <h3>วัตถุประสงค์การจัดทำ</h3>
+        ระบบบัญชีจำลอง PWF Accounting ถูกพัฒนาขึ้นเพื่อใช้เป็นเครื่องมือประกอบการศึกษาและการส่งงานในรายวิชา <b>AC101-55 การบัญชีเบื้องต้น</b> คณะบัญชี มหาวิทยาลัยหอการค้าไทย
+        <span class="lf-warn">ข้อมูลและการทำธุรกรรมทั้งหมดเป็นข้อมูลจำลองเพื่อการศึกษา ห้ามนำไปใช้ประโยชน์ในทางพาณิชย์โดยเด็ดขาด</span>
       </div>
       <div>
-        <h3>คณะผู้จัดทำ (นักศึกษามหาวิทยาลัยหอการค้าไทย)</h3>
-        • นายพีระ พรคุณพระ (แพน) 2610211100034 (2610211100034@live4.utcc.ac.th)<br>
-        • นายณัฐพงศ์ โอ่งเคลือบ (วินเนอร์) 2610211100035 (2610211100035@live4.utcc.ac.th)<br>
-        • นายธนวัฒน์ เฉิดสถิตย์ (ฟลุ๊ค) 2610211100040 (2610211100040@live4.utcc.ac.th)
+        <h3 class="tm">คณะผู้จัดทำ (นักศึกษา UTCC)</h3>
+        • <b>นายพีระ พรคุณพระ (แพน)</b> 2610211100034 (2610211100034@live4.utcc.ac.th)<br>
+        • <b>นายณัฐพงศ์ โอ่งเคลือบ (วินเนอร์)</b> 2610211100035 (2610211100035@live4.utcc.ac.th)<br>
+        • <b>นายธนวัฒน์ เฉิดสถิตย์ (ฟลุ๊ค)</b> 2610211100040 (2610211100040@live4.utcc.ac.th)
       </div>
     </div>
-    <div class="lf-bot">
+    <div class="lf-bot3">
       <span>© 2026 PWF Accounting · UTCC AC101-55</span>
-      <span>จัดทำเพื่อการศึกษาเท่านั้น</span>
+      <span>ห้ามคัดลอกหรือดัดแปลงโดยไม่ได้รับอนุญาต</span>
     </div>
   </div>`;
 };
+
+// ทับหน้าล็อกอินเดิมให้เข้ากับธีม Dark Fintech
+loginHTML = function() {
+  return `
+  <div class="lnav3">
+    <b class="lg3"><span></span>PWF Accounting</b>
+    <button class="o3" style="padding:6px 14px;font-size:0.85rem" onclick="toLand()">← กลับหน้าแรก</button>
+  </div>
+  <div class="lgw3">
+    <div class="lgc3">
+      <h2>เข้าสู่ระบบ</h2>
+      <p class="why" style="color:#6b7280;margin:4px 0 20px">${CO.name || "PWF Accounting"} · ระบบบัญชีสมุดรายวันเฉพาะ</p>
+      <label style="color:#9ca3af">ชื่อผู้ใช้งาน (Username)<input id="lu" autocomplete="username" onkeydown="if(event.key=='Enter')doLogin()"></label>
+      <label style="color:#9ca3af;margin-top:12px">รหัสผ่าน (Password)<input id="lpw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()"></label>
+      <div id="lerr"></div>
+      <p style="margin-top:20px"><button class="b3" style="width:100%" onclick="doLogin()">เข้าสู่ระบบ</button></p>
+    </div>
+  </div>`;
+};
+
 if (LAND) render();
 </script>
 </body>
