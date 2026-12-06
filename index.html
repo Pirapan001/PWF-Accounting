@@ -1544,5 +1544,60 @@ nav .sbb span {
   height: 34px;
 }
 </style>
+ <!-- เปลี่ยนสีธีมทั้งเว็บและหน้าแรกเป็นสีเบอร์กันดี -->
+<style>
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"],
+.inland{
+  --ac:#721c24;
+  --ac2:#f8e8ea;
+  --at:#561219;
+  --ln:#e2c2c6;
+  --ok:#721c24;
+  --ok2:#f8e8ea;
+}
+header{background:var(--ac)!important;color:#fff!important}
+header .sub{color:#f5d5d9!important}
+header .hint{background:#fff!important;color:var(--ac)!important}
+header button.b{background:#fff!important;color:var(--ac)!important}
+header button.o{color:#fff!important;border-color:#ffffff88!important}
+nav button.on,button.b,button.b3{background:var(--ac)!important;border-color:var(--ac)!important;color:#ffffff!important}
+nav button.on{background:var(--ac)!important;border-color:var(--ac)!important;color:#ffffff!important}
+nav .si:hover,nav .si.gp.cur{background:#f8e8ea!important}
+nav .ss.on{background:#e8c4c8!important;color:#4a0e14!important}
+th{background:#fdf2f3!important}
+.card:hover{box-shadow:0 6px 16px rgba(114,28,36,.18)!important}
+button.b:hover{box-shadow:0 4px 12px rgba(114,28,36,.3)!important}
+
+/* ปรับโทนเบอร์กันดีให้เข้ากับหน้าแรก Dark Mode */
+.inland{background:#120a0c!important}
+.ltop2,.lfoot3{background:#0c0607!important;border-color:#2d161a!important}
+.ltop2 b,.lfoot3 h3,.h3-bd{color:#e57373!important}
+.h3-bd{background:rgba(139,30,43,.22)!important;border-color:rgba(229,115,115,.4)!important}
+.hero3{background:radial-gradient(circle at 15% 25%,rgba(139,30,43,.22) 0%,transparent 45%),radial-gradient(circle at 85% 75%,rgba(16,185,129,.06) 0%,transparent 45%)!important}
+.h3-l h1 i{background:linear-gradient(135deg,#e57373 0%,#f8bbd0 100%)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;box-shadow:0 4px 20px rgba(139,30,43,.4)!important}
+.lgc3 input:focus-visible{outline:2px solid #e57373!important}
+</style>
+<script>
+// เปลี่ยนเส้นกราฟสีส้มในหน้าแรกและกราฟในแดชบอร์ดให้เป็นสีเบอร์กันดีด้วย
+(function(){
+  const _origBuildWave = window.buildWaveSVG;
+  if (typeof _origBuildWave === "function") {
+    window.buildWaveSVG = function() {
+      return _origBuildWave().replace(/stroke="#f59e0b"/g, 'stroke="#e57373"');
+    };
+  }
+  const _origRender = window.render;
+  window.render = function() {
+    _origRender();
+    document.querySelectorAll('.db-bars i[style*="f59e0b"], rect[fill="#F8AF23"], circle[stroke="#F8AF23"], polyline[stroke="#F8AF23"]').forEach(el => {
+      if (el.tagName === "I") el.style.background = "#9e2432";
+      if (el.getAttribute("fill") === "#F8AF23") el.setAttribute("fill", "#8b1e2b");
+      if (el.getAttribute("stroke") === "#F8AF23") el.setAttribute("stroke", "#8b1e2b");
+    });
+  };
+  if (typeof render === "function") render();
+})();
+</script>
 </body>
 </html>
