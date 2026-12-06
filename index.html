@@ -1269,60 +1269,217 @@ button.o3:hover {
   .h3-btns { justify-content: center; }
 }
 </style>
+<!-- อัปเกรดหน้าแรกสไตล์ Dark Mode Fintech พร้อมกราฟเส้นคู่ -->
+<style>
+.inland{--bg:#0b0f17;--sf:#111521;--tx:#f3f4f6;--mu:#9ca3af;--ln:#1f293d;--ac:#f59e0b;--ac2:#1e1b15;--at:#fbbf24;--ok:#10b981;--ok2:#064e3b;background:#0b0f17!important}
+.ltop2{background:#080b11;color:#9ca3af;font-size:.82rem;padding:10px 16px;text-align:center;border-bottom:1px solid #1e293b}
+.ltop2 b{color:#f59e0b}
+.lnav3{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:20px 16px}
+.lg3{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;color:#fff}
+.lg3 span{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#10b981 0%,#f59e0b 100%)}
+.hero3{padding:56px 16px 72px;background:radial-gradient(circle at 15% 25%,rgba(16,185,129,.07) 0%,transparent 45%),radial-gradient(circle at 85% 75%,rgba(245,158,11,.07) 0%,transparent 45%)}
+.h3-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+.h3-l h1{font-size:clamp(2.3rem,4.5vw,3.5rem);line-height:1.15;margin:14px 0;color:#fff;font-weight:800}
+.h3-l h1 i{background:linear-gradient(135deg,#fbbf24 0%,#10b981 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:normal}
+.h3-l p{color:#9ca3af;font-size:1.05rem;margin:0 0 22px;line-height:1.6}
+.h3-bd{display:inline-block;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#f59e0b;border-radius:20px;padding:4px 14px;font-size:.8rem;font-weight:600}
+.h3-ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:9px;color:#d1d5db;font-size:.96rem}
+.h3-ul li{display:flex;align-items:center;gap:8px}
+.h3-ul li::before{content:"✓";color:#10b981;font-weight:700}
+button.b3{background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);color:#0b0f17;border:0;padding:11px 24px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
+button.b3:hover{transform:translateY(-2px)}
+button.o3{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 22px;border-radius:8px;font:inherit;cursor:pointer;transition:all .15s}
+button.o3:hover{background:rgba(255,255,255,.06);border-color:#fff}
+
+/* กล่อง Dashboard พรีวิวฝั่งขวาแบบในรูป */
+.win3{background:#121722;border:1px solid #232b3b;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden;color:#e5e7eb}
+.wb3{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#0d111a;border-bottom:1px solid #1f2736;font-size:.8rem;color:#9ca3af}
+.wb3-l{display:flex;align-items:center;gap:7px}
+.wb3-l i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.wb3-l i:nth-child(1){background:#ef4444}.wb3-l i:nth-child(2){background:#f59e0b}.wb3-l i:nth-child(3){background:#10b981}
+.db-grid{padding:16px;display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+.db-card{background:#171d2b;border:1px solid #242d3f;border-radius:12px;padding:14px}
+.db-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.82rem;color:#9ca3af}
+.db-hd b{color:#fff;font-size:.9rem}
+.db-lg{display:flex;gap:10px;font-size:.75rem}
+.db-lg span{display:flex;align-items:center;gap:4px}
+.db-lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.db-svg{width:100%;height:125px;display:block}
+.db-met{display:grid;gap:8px}
+.db-m{background:#121722;border:1px solid #222a3a;border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center}
+.db-m small{display:block;color:#9ca3af;font-size:.74rem}
+.db-m b{font-size:1rem;font-variant-numeric:tabular-nums}
+.db-bot{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px}
+.db-bars{display:flex;align-items:flex-end;gap:6px;height:52px;padding-top:8px}
+.db-bars i{flex:1;border-radius:3px 3px 0 0;display:block}
+.db-tx{display:grid;gap:6px;font-size:.78rem}
+.db-tx div{display:flex;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid #222a3a;color:#d1d5db}
+.db-tx div:last-child{border:0;padding:0}
+
+/* ส่วนคุณสมบัติและ Footer */
+.feat3{max-width:1100px;margin:56px auto;padding:0 16px}
+.feat3 h2{text-align:center;font-size:1.7rem;color:#fff;margin-bottom:8px}
+.feat3 .fsub{text-align:center;color:#9ca3af;margin-bottom:36px}
+.fg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.fc3{background:#111521;border:1px solid #1f293d;border-radius:14px;padding:22px;transition:transform .2s,border-color .2s}
+.fc3:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.35)}
+.fic3{width:42px;height:42px;border-radius:10px;background:rgba(16,185,129,.1);color:#10b981;display:grid;place-items:center;font-size:1.2rem;margin-bottom:14px;border:1px solid rgba(16,185,129,.2)}
+.fc3:nth-child(even) .fic3{background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)}
+.fc3 b{display:block;font-size:1.08rem;color:#fff;margin-bottom:6px}
+.fc3 span{color:#9ca3af;font-size:.9rem;line-height:1.5;display:block}
+.lfoot3{background:#080b11;color:#9ca3af;padding:44px 16px 28px;border-top:1px solid #1e293b;font-size:.88rem;line-height:1.7}
+.lf-in3{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:36px;padding-bottom:28px;border-bottom:1px solid #1e293b}
+.lfoot3 h3{color:#fff;margin:0 0 10px;font-size:1rem;font-weight:600;display:flex;align-items:center;gap:6px}
+.lfoot3 h3::before{content:"";width:4px;height:16px;background:#fbbf24;border-radius:2px}
+.lfoot3 h3.tm::before{background:#10b981}
+.lf-warn{color:#f87171;font-weight:600;display:block;margin-top:10px}
+.lf-bot3{max-width:1100px;margin:18px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:#4b5563}
+.lgw3{background:#0b0f17;display:flex;justify-content:center;align-items:center;min-height:80vh;padding:40px 16px}
+.lgc3{background:#111521;border:1px solid #1f293d;border-radius:16px;padding:30px;width:100%;max-width:400px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.lgc3 h2{color:#fff;margin-bottom:4px;font-weight:700}
+.lgc3 input{background:#080b11;border:1px solid #1f293d;color:#fff;padding:10px 12px;margin-top:6px}
+@media (max-width:900px){.h3-in,.lf-in3{grid-template-columns:1fr}.db-grid,.db-bot{grid-template-columns:1fr}}
+</style>
 
 <script>
-// ทับฟังก์ชัน landHTML เพื่อเปลี่ยนโฉม Landing Page เป็นแบบที่ 2 (Dark Mode Fintech)
+// ฟังก์ชันวาดกราฟเส้นโค้งแบบ Smooth Curve (ดึงยอดจริงถ้ามีรายการ หรือใช้เส้นตัวอย่างถ้ายังไม่มี)
+function buildWaveSVG() {
+  const s = mser();
+  const hasData = s.R.length >= 2;
+  const rev = hasData ? s.R.slice(-6) : [18, 42, 31, 68, 52, 85];
+  const exp = hasData ? s.X.slice(-6) : [12, 26, 44, 34, 48, 40];
+  const labels = hasData ? s.ms.slice(-6).map(m => mlb(m).split(" ")[0]) : ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย."];
+  const mx = Math.max(...rev, ...exp, 1);
+
+  const toPts = arr => arr.map((v, i) => [
+    24 + i * (252 / Math.max(arr.length - 1, 1)),
+    96 - (v / mx) * 72
+  ]);
+
+  const smoothPath = pts => {
+    if (pts.length < 2) return "";
+    let d = `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i], p1 = pts[i + 1], cx = ((p0[0] + p1[0]) / 2).toFixed(1);
+      d += ` C ${cx},${p0[1].toFixed(1)} ${cx},${p1[1].toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+    }
+    return d;
+  };
+
+  const pR = toPts(rev), pE = toPts(exp);
+  const dR = smoothPath(pR), dE = smoothPath(pE);
+  const areaR = `${dR} L ${pR[pR.length - 1][0]},102 L ${pR[0][0]},102 Z`;
+
+  return `<svg viewBox="0 0 300 120" class="db-svg">
+    <defs>
+      <linearGradient id="gEmerald" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="20" y1="24" x2="285" y2="24" stroke="#232c3d" stroke-dasharray="3 3"/>
+    <line x1="20" y1="62" x2="285" y2="62" stroke="#232c3d" stroke-dasharray="3 3"/>
+    <line x1="20" y1="100" x2="285" y2="100" stroke="#232c3d"/>
+    <path d="${areaR}" fill="url(#gEmerald)"/>
+    <path d="${dE}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="${dR}" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round"/>
+    ${pR.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#10b981" stroke="#171d2b" stroke-width="1.5"/>
+      <text x="${p[0]}" y="114" text-anchor="middle" font-size="8.5" fill="#6b7280">${labels[i] || ""}</text>`).join("")}
+  </svg>`;
+}
+
 landHTML = function() {
   const nm = CO.name || "PWF Accounting", L = ledger(), b = k => (L[k] || []).reduce((s, x) => s + x.dr - x.cr, 0);
   const ft = [
-    ["▤", "สมุดรายวันเฉพาะ 5 เล่ม", "บันทึกซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป แยกเล่มตามระบบมาตรฐานสากล"],
-    ["⚡", "ระบบบันทึกอัตโนมัติ", "เพียงระบุประเภทรายการและวิธีกระทำ ระบบจะเลือกสมุด บันทึก เดบิต/เครดิต ให้ทันที"],
-    ["🧾", "รองรับ VAT 7% เต็มรูปแบบ", "มีช่อง ติ๊กภาษีมูลค่าเพิ่ม ช่วยคำนวณภาษีซื้อ ภาษีขาย และลงบันทึกบัญชีอัตโนมัติ"],
-    ["🏢", "ระบบสลับหลายกิจการ", "เพิ่มหรือย้ายกิจการได้ไม่จำกัด ซิงก์ฐานข้อมูลออนไลน์ ไม่สับสน"],
-    ["⚖", "งบทดลอง & ตรวจบัญชี", "ประมวลผลทันที และมีระบบแจ้งเตือนเมื่อยอดเดบิตไม่เท่าเครดิต บัญชีคุมไม่ตรงบัญชีย่อย"],
-    ["📊", "รายงานงบการเงินครบครัน", "ดูงบกำไรขาดทุน และงบแสดงฐานะการเงินได้ตลอดเวลา ปรับตามช่วงเวลาได้"]
+    ["▤", "สมุดรายวันเฉพาะ 5 เล่ม", "บันทึกซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป แยกเล่มตามมาตรฐานการบัญชี"],
+    ["⚡", "ระบบเลือกสมุดอัตโนมัติ", "วิเคราะห์การรับ-จ่ายเงินจริง แล้วเลือกสมุดและลงเดบิต/เครดิตให้ทันที"],
+    ["🧾", "รองรับ VAT 7% อัตโนมัติ", "มีช่องติ๊กภาษีมูลค่าเพิ่ม คำนวณภาษีซื้อ-ภาษีขาย และลงบัญชีอัตโนมัติ"],
+    ["🏢", "รองรับหลายกิจการ", "สลับ เพิ่ม หรือลบกิจการได้ไม่จำกัด ซิงก์ข้อมูลผ่านฐานข้อมูลออนไลน์"],
+    ["⚖", "งบทดลองพร้อมแจ้งเตือน", "ตรวจสอบยอดเดบิต-เครดิต และแจ้งเตือนทันทีเมื่อบัญชีไม่สมดุล"],
+    ["📊", "งบการเงินครบชุด", "ออกงบกำไรขาดทุนและงบแสดงฐานะการเงินจากรายการที่บันทึกจริง"]
   ];
-  
-  const st = [
-    ["เงินสดและธนาคาร", fm(b("1110") + b("1120"))],
-    ["ลูกหนี้การค้า", fm(b("1130"))],
-    ["เจ้าหนี้การค้า", fm(-b("2110"))],
-    ["รายการในระบบ", E.length + " รายการ"]
-  ];
+  const mask = v => AUTH ? v : "••••••";
+  const recentTx = E.slice().sort((a, b) => cmp(b, a)).slice(0, 3);
 
   return `
-  <div class="ltop2"><b>AC101-55 การบัญชีเบื้องต้น</b> · ระบบบัญชีจำลองเพื่อการศึกษาและการส่งงานเท่านั้น ห้ามนำไปใช้งานในเชิงพาณิชย์</div>
+  <div class="ltop2"><b>AC101-55 การบัญชีเบื้องต้น</b> · ระบบบัญชีจำลองเพื่อการศึกษาและการส่งงานเท่านั้น ห้ามนำไปใช้ในเชิงพาณิชย์</div>
   <div class="lnav3">
     <b class="lg3"><span></span>PWF Accounting</b>
     <div class="ll">
       <button class="lk" onclick="sc('lf')">คุณสมบัติ</button>
-      <button class="lk" onclick="sc('lp')">หน้าต่างระบบ</button>
-      <button class="b3" style="padding:8px 18px;font-size:0.9rem" onclick="enter(false)">เข้าสู่ระบบ</button>
+      <button class="lk" onclick="sc('lp')">ภาพรวมระบบ</button>
+      <button class="b3" style="padding:8px 18px;font-size:.9rem" onclick="enter(false)">เข้าสู่ระบบ</button>
     </div>
   </div>
 
   <div class="hero3">
     <div class="h3-in">
       <div class="h3-l">
-        <span class="h3-bd">ระบบบัญชีจำลอง · มหาวิทยาลัยหอการค้าไทย</span>
+        <span class="h3-bd">โครงการจำลองเพื่อการเรียนรู้ · มหาวิทยาลัยหอการค้าไทย</span>
         <h1>PWF Accounting<i>.</i></h1>
-        <p>ระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม ผ่านรายการไปบัญชีแยกประเภท บัญชีย่อย และงบการเงินอัตโนมัติ พร้อมตรวจยอดดุลยภาพทางบัญชีแบบเรียลไทม์</p>
+        <p>ระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม ผ่านรายการไปบัญชีแยกประเภท บัญชีย่อย และงบการเงินอัตโนมัติ พร้อมตรวจสอบยอดดุลทางบัญชีแบบเรียลไทม์</p>
         <ul class="h3-ul">
-          <li>ผ่านรายการอัตโนมัติ ลดขั้นตอนการทำงานที่ซ้ำซ้อน</li>
-          <li>ระบบแจ้งเตือนอัจฉริยะ ป้องกันการลงสมุดผิดพลาด</li>
-          <li>รองรับการสลับกิจการและข้อมูลบัญชีหลายชุดพร้อมกัน</li>
+          <li>ผ่านรายการอัตโนมัติ ลดขั้นตอนการลงบัญชีที่ซ้ำซ้อน</li>
+          <li>คำนวณ VAT 7% และลงบัญชีภาษีซื้อ-ขายให้อัตโนมัติ</li>
+          <li>รองรับการสลับและจัดการข้อมูลหลายกิจการพร้อมกัน</li>
         </ul>
         <div class="h2-btns">
-          <button class="b3" onclick="enter(false)">เริ่มต้นใช้งานฟรี →</button>
+          <button class="b3" onclick="enter(false)">เริ่มต้นใช้งาน →</button>
           <button class="o3" onclick="landLoad()">โหลดตัวอย่างรายการค้า</button>
         </div>
       </div>
-      <div class="h2-r">
-        <div class="win3" id="lp">
-          <div class="wb3"><i></i><i></i><i></i><span>${nm} · แผงควบคุมและภาพรวมข้อมูล</span></div>
-          <div class="wc3">
-            <div class="chips" style="margin-bottom:18px">${MENU.map(m => `<span style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#fff">${m.n}</span>`).join("")}</div>
-            <div class="st3">${(AUTH ? st : st.map(s => [s[0], "••••••"])).map(s => `<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join("")}</div>
+
+      <div class="win3" id="lp">
+        <div class="wb3">
+          <div class="wb3-l"><i></i><i></i><i></i><span style="margin-left:4px">${nm} · Dashboard</span></div>
+          <span>${E.length ? E.length + " รายการ" : "โหมดพรีวิว"}</span>
+        </div>
+        <div class="db-grid">
+          <div class="db-card">
+            <div class="db-hd">
+              <b>รายได้ vs ค่าใช้จ่าย</b>
+              <div class="db-lg">
+                <span><i style="background:#10b981"></i>รายได้</span>
+                <span><i style="background:#f59e0b"></i>ค่าใช้จ่าย</span>
+              </div>
+            </div>
+            ${buildWaveSVG()}
+          </div>
+          <div class="db-met">
+            <div class="db-m">
+              <div><small>เงินสดและธนาคาร</small><b style="color:#10b981">${mask(fm(b("1110") + b("1120")))}</b></div>
+              <span style="color:#10b981;font-size:.8rem">↗</span>
+            </div>
+            <div class="db-m">
+              <div><small>ลูกหนี้การค้า</small><b style="color:#fbbf24">${mask(fm(b("1130")))}</b></div>
+              <span style="color:#fbbf24;font-size:.8rem">●</span>
+            </div>
+            <div class="db-m">
+              <div><small>เจ้าหนี้การค้า</small><b style="color:#e5e7eb">${mask(fm(-b("2110")))}</b></div>
+              <span style="color:#9ca3af;font-size:.8rem">●</span>
+            </div>
+          </div>
+          <div class="db-bot">
+            <div class="db-card" style="padding:10px 12px">
+              <div class="db-hd" style="margin-bottom:2px"><b style="font-size:.8rem">ยอดขายรายเดือน</b></div>
+              <div class="db-bars">
+                <i style="height:45%;background:#10b981"></i><i style="height:75%;background:#10b981"></i><i style="height:55%;background:#10b981"></i><i style="height:95%;background:#10b981"></i><i style="height:70%;background:#10b981"></i>
+              </div>
+            </div>
+            <div class="db-card" style="padding:10px 12px">
+              <div class="db-hd" style="margin-bottom:2px"><b style="font-size:.8rem">รายจ่ายรายเดือน</b></div>
+              <div class="db-bars">
+                <i style="height:35%;background:#f59e0b"></i><i style="height:60%;background:#f59e0b"></i><i style="height:85%;background:#f59e0b"></i><i style="height:50%;background:#f59e0b"></i><i style="height:65%;background:#f59e0b"></i>
+              </div>
+            </div>
+            <div class="db-card" style="padding:10px 12px">
+              <div class="db-hd" style="margin-bottom:6px"><b style="font-size:.8rem">รายการล่าสุด</b></div>
+              <div class="db-tx">
+                ${recentTx.length
+                  ? recentTx.map(e => `<div><span>${e.no}</span><b style="color:#10b981">${mask(fm(e.lines.reduce((s, l) => s + l[1], 0)))}</b></div>`).join("")
+                  : `<div><span>PJ6911-001</span><b>••••••</b></div><div><span>SJ6911-001</span><b>••••••</b></div><div><span>CR6911-001</span><b>••••••</b></div>`}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1340,10 +1497,10 @@ landHTML = function() {
       <div>
         <h3>วัตถุประสงค์การจัดทำ</h3>
         ระบบบัญชีจำลอง PWF Accounting ถูกพัฒนาขึ้นเพื่อใช้เป็นเครื่องมือประกอบการศึกษาและการส่งงานในรายวิชา <b>AC101-55 การบัญชีเบื้องต้น</b> คณะบัญชี มหาวิทยาลัยหอการค้าไทย
-        <span class="lf-warn">ข้อมูลและการทำธุรกรรมทั้งหมดเป็นข้อมูลจำลองเพื่อการศึกษา ห้ามนำไปใช้ประโยชน์ในทางพาณิชย์โดยเด็ดขาด</span>
+        <span class="lf-warn">ข้อมูลและการทำธุรกรรมทั้งหมดเป็นข้อมูลจำลองเพื่อการศึกษา ห้ามนำไปใช้ในเชิงพาณิชย์โดยเด็ดขาด</span>
       </div>
       <div>
-        <h3 class="tm">คณะผู้จัดทำ (นักศึกษา UTCC)</h3>
+        <h3 class="tm">คณะผู้จัดทำ (นักศึกษามหาวิทยาลัยหอการค้าไทย)</h3>
         • <b>นายพีระ พรคุณพระ (แพน)</b> 2610211100034 (2610211100034@live4.utcc.ac.th)<br>
         • <b>นายณัฐพงศ์ โอ่งเคลือบ (วินเนอร์)</b> 2610211100035 (2610211100035@live4.utcc.ac.th)<br>
         • <b>นายธนวัฒน์ เฉิดสถิตย์ (ฟลุ๊ค)</b> 2610211100040 (2610211100040@live4.utcc.ac.th)
@@ -1351,17 +1508,16 @@ landHTML = function() {
     </div>
     <div class="lf-bot3">
       <span>© 2026 PWF Accounting · UTCC AC101-55</span>
-      <span>ห้ามคัดลอกหรือดัดแปลงโดยไม่ได้รับอนุญาต</span>
+      <span>จัดทำเพื่อการศึกษาเท่านั้น</span>
     </div>
   </div>`;
 };
 
-// ทับหน้าล็อกอินเดิมให้เข้ากับธีม Dark Fintech
 loginHTML = function() {
   return `
   <div class="lnav3">
     <b class="lg3"><span></span>PWF Accounting</b>
-    <button class="o3" style="padding:6px 14px;font-size:0.85rem" onclick="toLand()">← กลับหน้าแรก</button>
+    <button class="o3" style="padding:6px 14px;font-size:.85rem" onclick="toLand()">← กลับหน้าแรก</button>
   </div>
   <div class="lgw3">
     <div class="lgc3">
