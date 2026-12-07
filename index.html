@@ -1466,81 +1466,85 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
   if (typeof render === "function") render();
 })();
 </script>
- <script>
-// แก้ไม่ให้ระบบบังคับตั้งชื่อกิจการเป็น PWF Accounting ทับชื่อที่ตั้งไว้
+<script>
+// ให้ชื่อแถบด้านบน (#co) แสดงชื่อกิจการปัจจุบันเสมอ
 (function() {
-  const DEFAULT_CO_NAME = ""; // เปลี่ยนเป็นชื่อเริ่มต้นที่ต้องการได้ เช่น "กิจการของฉัน" หรือปล่อยว่าง ""
+  function getCurrentCompanyName() {
+    if (window.CO && typeof CO.name === "string" && CO.name.trim() !== "") {
+      return CO.name.trim();
+    }
+    try {
+      const savedCo = JSON.parse(localStorage.getItem("sj-co") || "{}");
+      if (savedCo && typeof savedCo.name === "string" && savedCo.name.trim() !== "") {
+        return savedCo.name.trim();
+      }
+    } catch (e) {}
+    if (typeof COMPS === "object" && COMPS && typeof CID !== "undefined" && COMPS[CID]) {
+      const compName = String(COMPS[CID]).trim();
+      if (compName) return compName;
+    }
+    return "ระบบบัญชีสมุดรายวันเฉพาะ";
+  }
 
-  // ป้องกัน loadS() บังคับยัดชื่อ PWF Accounting ทับ
+  function syncHeaderCompany() {
+    const h1 = document.getElementById("co");
+    if (!h1) return;
+    const name = getCurrentCompanyName();
+    h1.textContent = name + (typeof openCoModal === "function" ? " ▾" : "");
+    h1.style.setProperty("color", "#ffffff", "important");
+  }
+
   const _origLoadS = window.loadS;
   if (typeof _origLoadS === "function") {
     window.loadS = function() {
-      const prevName = CO.name;
+      const beforeName = (window.CO && typeof CO.name === "string") ? CO.name.trim() : "";
       _origLoadS();
-      if (!prevName && !DEFAULT_CO_NAME) {
-        CO.name = "";
-        saveA();
-        if (typeof hdr === "function") hdr();
-      } else if (prevName) {
-        CO.name = prevName;
-        saveA();
-        if (typeof hdr === "function") hdr();
+      if (beforeName && window.CO) {
+        CO.name = beforeName;
+        if (typeof saveA === "function") saveA();
       }
+      syncHeaderCompany();
     };
   }
 
-  // ป้องกันการเขียนทับชื่อกิจการตอนสลับหรือโหลดข้อมูลจาก Firebase
   const _origHdr = window.hdr;
   if (typeof _origHdr === "function") {
     window.hdr = function() {
-      const savedCo = JSON.parse(localStorage.getItem("sj-co") || "{}");
-      if (savedCo && typeof savedCo.name === "string" && savedCo.name.trim() !== "") {
-        CO.name = savedCo.name;
-      } else if (CO.name === "PWF Accounting" && !DEFAULT_CO_NAME) {
-        CO.name = "";
-      }
       _origHdr();
+      syncHeaderCompany();
     };
   }
 
-  // อัปเดตชื่อใน Firebase เฉพาะเมื่อผู้ใช้แก้ชื่อในหน้าตั้งค่ากิจการจริงๆ
   const _origSetCo = window.setCo;
   if (typeof _origSetCo === "function") {
     window.setCo = function(k, v) {
       _origSetCo(k, v);
-      if (k === "name" && typeof rootRef !== "undefined" && typeof CID !== "undefined") {
-        const cleanName = cl(v).trim();
-        if (typeof COMPS === "object") COMPS[CID] = cleanName;
-        rootRef.ref("pwf_companies/" + CID).set(cleanName);
+      if (k === "name") {
+        const clean = typeof cl === "function" ? cl(v).trim() : String(v || "").trim();
+        if (window.CO) CO.name = clean;
+        try {
+          const savedCo = JSON.parse(localStorage.getItem("sj-co") || "{}");
+          savedCo.name = clean;
+          localStorage.setItem("sj-co", JSON.stringify(savedCo));
+        } catch (e) {}
+        if (typeof rootRef !== "undefined" && typeof CID !== "undefined") {
+          if (typeof COMPS === "object" && COMPS) COMPS[CID] = clean;
+          rootRef.ref("pwf_companies/" + CID).set(clean);
+        }
+        syncHeaderCompany();
       }
     };
   }
- const _syncCoHdr = () => {
-    const h1 = document.getElementById("co");
-    if (!h1) return;
-    const activeName = (window.CO && typeof CO.name === "string" && CO.name.trim() !== "")
-      ? CO.name.trim()
-      : "ระบบบัญชีสมุดรายวันเฉพาะ";
-    h1.textContent = activeName + (typeof openCoModal === "function" ? " ▾" : "");
-  };
 
-  const _origHdrFinal = window.hdr;
-  if (typeof _origHdrFinal === "function") {
-    window.hdr = function() {
-      _origHdrFinal();
-      _syncCoHdr();
+  const _origRender = window.render;
+  if (typeof _origRender === "function") {
+    window.render = function() {
+      _origRender();
+      syncHeaderCompany();
     };
   }
 
-  const _origSetCoFinal = window.setCo;
-  if (typeof _origSetCoFinal === "function") {
-    window.setCo = function(k, v) {
-      _origSetCoFinal(k, v);
-      if (k === "name") _syncCoHdr();
-    };
-  }
-
-  _syncCoHdr();
+  syncHeaderCompany();
 })();
 </script>
 </body>
