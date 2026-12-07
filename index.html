@@ -1468,5 +1468,56 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
   if (typeof render === "function") render();
 })();
 </script>
+ <script>
+// แก้ไม่ให้ระบบบังคับตั้งชื่อกิจการเป็น PWF Accounting ทับชื่อที่ตั้งไว้
+(function() {
+  const DEFAULT_CO_NAME = ""; // เปลี่ยนเป็นชื่อเริ่มต้นที่ต้องการได้ เช่น "กิจการของฉัน" หรือปล่อยว่าง ""
+
+  // ป้องกัน loadS() บังคับยัดชื่อ PWF Accounting ทับ
+  const _origLoadS = window.loadS;
+  if (typeof _origLoadS === "function") {
+    window.loadS = function() {
+      const prevName = CO.name;
+      _origLoadS();
+      if (!prevName && !DEFAULT_CO_NAME) {
+        CO.name = "";
+        saveA();
+        if (typeof hdr === "function") hdr();
+      } else if (prevName) {
+        CO.name = prevName;
+        saveA();
+        if (typeof hdr === "function") hdr();
+      }
+    };
+  }
+
+  // ป้องกันการเขียนทับชื่อกิจการตอนสลับหรือโหลดข้อมูลจาก Firebase
+  const _origHdr = window.hdr;
+  if (typeof _origHdr === "function") {
+    window.hdr = function() {
+      const savedCo = JSON.parse(localStorage.getItem("sj-co") || "{}");
+      if (savedCo && typeof savedCo.name === "string" && savedCo.name.trim() !== "") {
+        CO.name = savedCo.name;
+      } else if (CO.name === "PWF Accounting" && !DEFAULT_CO_NAME) {
+        CO.name = "";
+      }
+      _origHdr();
+    };
+  }
+
+  // อัปเดตชื่อใน Firebase เฉพาะเมื่อผู้ใช้แก้ชื่อในหน้าตั้งค่ากิจการจริงๆ
+  const _origSetCo = window.setCo;
+  if (typeof _origSetCo === "function") {
+    window.setCo = function(k, v) {
+      _origSetCo(k, v);
+      if (k === "name" && typeof rootRef !== "undefined" && typeof CID !== "undefined") {
+        const cleanName = cl(v).trim();
+        if (typeof COMPS === "object") COMPS[CID] = cleanName;
+        rootRef.ref("pwf_companies/" + CID).set(cleanName);
+      }
+    };
+  }
+})();
+</script>
 </body>
 </html>
