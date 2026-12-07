@@ -1515,6 +1515,32 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
       }
     };
   }
+ const _syncCoHdr = () => {
+    const h1 = document.getElementById("co");
+    if (!h1) return;
+    const activeName = (window.CO && typeof CO.name === "string" && CO.name.trim() !== "")
+      ? CO.name.trim()
+      : "ระบบบัญชีสมุดรายวันเฉพาะ";
+    h1.textContent = activeName + (typeof openCoModal === "function" ? " ▾" : "");
+  };
+
+  const _origHdrFinal = window.hdr;
+  if (typeof _origHdrFinal === "function") {
+    window.hdr = function() {
+      _origHdrFinal();
+      _syncCoHdr();
+    };
+  }
+
+  const _origSetCoFinal = window.setCo;
+  if (typeof _origSetCoFinal === "function") {
+    window.setCo = function(k, v) {
+      _origSetCoFinal(k, v);
+      if (k === "name") _syncCoHdr();
+    };
+  }
+
+  _syncCoHdr();
 })();
 </script>
 </body>
