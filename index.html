@@ -1467,9 +1467,13 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
 })();
 </script>
 <script>
-// ให้ชื่อแถบด้านบน (#co) แสดงชื่อกิจการปัจจุบันเสมอ
+// ให้ชื่อแถบด้านบน (#co) เปลี่ยนตามกิจการที่กำลังใช้งานอยู่เสมอ
 (function() {
-  function getCurrentCompanyName() {
+  function activeCompanyName() {
+    if (typeof COMPS === "object" && COMPS && typeof CID !== "undefined" && COMPS[CID]) {
+      const fromMap = String(COMPS[CID]).trim();
+      if (fromMap) return fromMap;
+    }
     if (window.CO && typeof CO.name === "string" && CO.name.trim() !== "") {
       return CO.name.trim();
     }
@@ -1479,31 +1483,26 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
         return savedCo.name.trim();
       }
     } catch (e) {}
-    if (typeof COMPS === "object" && COMPS && typeof CID !== "undefined" && COMPS[CID]) {
-      const compName = String(COMPS[CID]).trim();
-      if (compName) return compName;
-    }
     return "ระบบบัญชีสมุดรายวันเฉพาะ";
   }
 
-  function syncHeaderCompany() {
+  function syncTopCompanyName() {
     const h1 = document.getElementById("co");
     if (!h1) return;
-    const name = getCurrentCompanyName();
+    const name = activeCompanyName();
     h1.textContent = name + (typeof openCoModal === "function" ? " ▾" : "");
-    h1.style.setProperty("color", "#ffffff", "important");
   }
 
   const _origLoadS = window.loadS;
   if (typeof _origLoadS === "function") {
     window.loadS = function() {
-      const beforeName = (window.CO && typeof CO.name === "string") ? CO.name.trim() : "";
+      const currentName = activeCompanyName();
       _origLoadS();
-      if (beforeName && window.CO) {
-        CO.name = beforeName;
+      if (window.CO && currentName && currentName !== "ระบบบัญชีสมุดรายวันเฉพาะ") {
+        CO.name = currentName;
         if (typeof saveA === "function") saveA();
       }
-      syncHeaderCompany();
+      syncTopCompanyName();
     };
   }
 
@@ -1511,7 +1510,7 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
   if (typeof _origHdr === "function") {
     window.hdr = function() {
       _origHdr();
-      syncHeaderCompany();
+      syncTopCompanyName();
     };
   }
 
@@ -1531,8 +1530,16 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
           if (typeof COMPS === "object" && COMPS) COMPS[CID] = clean;
           rootRef.ref("pwf_companies/" + CID).set(clean);
         }
-        syncHeaderCompany();
+        syncTopCompanyName();
       }
+    };
+  }
+
+  const _origBindCo = window.bindCompany;
+  if (typeof _origBindCo === "function") {
+    window.bindCompany = function(id) {
+      _origBindCo(id);
+      setTimeout(syncTopCompanyName, 0);
     };
   }
 
@@ -1540,11 +1547,11 @@ button.b3{background:linear-gradient(135deg,#8b1e2b 0%,#5e111a 100%)!important;b
   if (typeof _origRender === "function") {
     window.render = function() {
       _origRender();
-      syncHeaderCompany();
+      syncTopCompanyName();
     };
   }
 
-  syncHeaderCompany();
+  syncTopCompanyName();
 })();
 </script>
 </body>
