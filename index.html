@@ -505,7 +505,7 @@ function page(){
  ST1:()=>secs(0),ST2:stPeriod,ST3:()=>secs(1),ST4:partyView,ST5:docView,ST6:obView};
  return P[tab]?P[tab]():""}
 let LAND=true;
-function enter(s){if(!AUTH){PEND=s?"s":"";LAND=false;LOGIN=true;render();window.scrollTo(0,0);return}LAND=false;tab="H";msg="";if(s)loadS();else render();window.scrollTo(0,0)}
+function enter(s){LAND=false;LOGIN=false;AUTH=true;tab="H";msg="";if(s)loadS();else render();window.scrollTo(0,0)}
 function toLand(){LAND=true;LOGIN=false;render();window.scrollTo(0,0)}
 function sc(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function landHTML(){
@@ -552,7 +552,7 @@ function loginHTML(){return `<div class="lnav"><b class="lg"><span></span>PWF Ac
 function doLogin(){const u=document.getElementById("lu").value.trim(),p=document.getElementById("lpw").value;
  if(u==="Utcc69"&&p==="Acc2026"){AUTH=true;try{sessionStorage.setItem("sj-auth","1")}catch(e){}LOGIN=false;LAND=false;tab="H";msg="เข้าสู่ระบบสำเร็จ";mt="ok";if(PEND=="s"){PEND="";loadS()}else{render();window.scrollTo(0,0)}}
  else{document.getElementById("lerr").innerHTML=`<div class="msg er shake">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>`;document.getElementById("lpw").value=""}}
-function logout(){AUTH=false;try{sessionStorage.removeItem("sj-auth")}catch(e){}LAND=false;LOGIN=true;PEND="";tab="H";msg="ออกจากระบบแล้ว";mt="ok";render();window.scrollTo(0,0)}
+function logout(){LAND=true;LOGIN=false;AUTH=true;PEND="";tab="H";msg="กลับสู่หน้าแรกแล้ว";mt="ok";render();window.scrollTo(0,0)}
 let JF={q:"",f:"",t:"",min:"",j:"",a:""};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 function tsb(){document.body.classList.toggle("sbo")}
@@ -605,7 +605,7 @@ function animNums(root){
  items.forEach(it=>{it[0].textContent=fmt(it,0)});
  const step=now=>{const p=Math.min(1,(now-t0)/1000),k=1-Math.pow(1-p,3);items.forEach(it=>{it[0].textContent=fmt(it,it[1]*k)});if(p<1)requestAnimationFrame(step)};
  requestAnimationFrame(step)}
-function render(){if(!AUTH&&!LAND)LOGIN=true;document.body.classList.toggle("inland",LAND||LOGIN);if(LOGIN){document.title=(CO.name||"PWF Accounting")+" - เข้าสู่ระบบ";document.getElementById("land").innerHTML=loginHTML();if(msg){toast(msg,mt);msg=""}return}if(LAND){document.title=(CO.name||"PWF Accounting")+" - ระบบบัญชีสมุดรายวันเฉพาะ";document.getElementById("land").innerHTML=landHTML();revealInit();if(ANIM){ANIM=false;animNums(document.getElementById("land"))}if(msg){toast(msg,mt);msg=""}return}
+function render(){AUTH=true;LOGIN=false;document.body.classList.toggle("inland",LAND);if(LAND){document.title=(CO.name||"PWF Accounting")+" - ระบบบัญชีสมุดรายวันเฉพาะ";document.getElementById("land").innerHTML=landHTML();revealInit();if(ANIM){ANIM=false;animNums(document.getElementById("land"))}if(msg){toast(msg,mt);msg=""}return}
  const T=["H"].concat(Object.keys(JN),["L","SL","TB","IS","BS","ST"]),LB={L:"บัญชีแยกประเภททั่วไป",SL:"บัญชีย่อยลูกหนี้/เจ้าหนี้",TB:"งบทดลอง",H:"หน้าหลัก",IS:"งบกำไรขาดทุน",BS:"งบแสดงฐานะการเงิน",ST:"ตั้งค่ากิจการและผังบัญชี"};
  hdr();document.getElementById("nav").innerHTML=sbH();
  const pl=[...new Set(E.flatMap(e=>e.lines.map(l=>l[3])).filter(Boolean).concat((CO.parties||[]).map(p=>p[0])))];
